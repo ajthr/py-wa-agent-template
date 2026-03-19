@@ -54,3 +54,37 @@ async def send_message(to: str, body: str) -> dict:
         )
 
     return data
+
+
+async def mark_message_read(message_id: str) -> dict:
+    """Send a read receipt for an incoming message.
+    
+    Args:
+        message_id: The `wa_message_id` of the incoming message.
+    """
+    headers = {
+        "Authorization": f"Bearer {settings.whatsapp_api_token}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "messaging_product": "whatsapp",
+        "status": "read",
+        "message_id": message_id,
+    }
+
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        response = await client.post(
+            MESSAGES_URL, headers=headers, json=payload
+        )
+
+    if response.is_success:
+        logger.debug("Marked message %s as read.", message_id)
+    else:
+        logger.warning(
+            "Failed to mark message %s as read — %s",
+            message_id,
+            response.text,
+        )
+
+    return response.json()
+
