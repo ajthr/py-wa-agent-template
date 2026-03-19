@@ -1,0 +1,12 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+.env
+.env.*
+!.env.example
+*.md
+poetry.toml
+.vscode
+.idea

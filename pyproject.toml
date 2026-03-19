@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "amd-wa-bot"
+version = "0.1.0"
+description = "A FastAPI server that responds to WhatsApp messages via the Meta Cloud API."
+authors = []
+readme = "AGENT.md"
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = ">=0.115.0"
+uvicorn = {version = ">=0.32.0", extras = ["standard"]}
+httpx = ">=0.28.0"
+pydantic-settings = ">=2.7.0"
+python-dotenv = ">=1.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
