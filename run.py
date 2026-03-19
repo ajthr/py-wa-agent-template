@@ -30,10 +30,11 @@ def _load_app_name() -> str:
     if os.path.exists(path):
         import re
         with open(path, "r", encoding="utf-8") as f:
-            match = re.search(r'name:\s*"([^"]+)"', f.read())
+            # Match 'name:' with optional leading space and captured value in quotes
+            match = re.search(r'^\s*name:\s*"([^"]+)"', f.read(), re.MULTILINE)
             if match:
                 return match.group(1)
-    return "AMD WhatsApp Bot"
+    return "WhatsApp AI Assistant"
 
 # ### Infrastructure Defaults (Dev) ###
 DEV_DEFAULTS = {
