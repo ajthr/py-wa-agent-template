@@ -27,10 +27,3 @@ Thumbs.db
 
 # Docker
 docker-compose.override.yml
-
-# Docs & Config
-AGENT.md
-COMMITS.md
-MANUAL_SETUP.md
-USER_MANUAL.md
-n8n.json
