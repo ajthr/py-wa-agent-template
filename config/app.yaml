@@ -1,0 +1,5 @@
+app:
+  name: "AMD WhatsApp Bot"
+  description: "A FastAPI server that responds to WhatsApp messages via the Meta Cloud API."
+  version: "0.1.0"
+  author: "AMD Team"

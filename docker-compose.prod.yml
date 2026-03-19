@@ -1,0 +1,7 @@
+services:
+  wa-bot:
+    volumes:
+      - bot-data:/app/data
+
+volumes:
+  bot-data:
